@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قسمة البيت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header>
+        <div class="brand-mark">₪</div>
+        <div>
+          <h1>قسمة البيت</h1>
+          <p>فواتير البيت مرتبة، وحساب كل زول واضح.</p>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="ملخص الشهر">
+        <div><span>إجمالي فواتير هذا الشهر</span><strong id="totalAmount">0 ج.س</strong></div>
+        <div><span>نصيب الشخص الواحد</span><strong id="shareAmount">0 ج.س</strong></div>
+        <div><span>المتبقي للتحصيل</span><strong id="remainingAmount">0 ج.س</strong></div>
+      </section>
+
+      <div class="layout">
+        <section class="card setup-card">
+          <div class="section-heading"><h2>إعدادات الشهر</h2><span id="currentMonth"></span></div>
+          <label>شهر الحساب <input id="month" type="month" /></label>
+          <label>عدد سكان البيت <input id="residentCount" type="number" min="1" value="4" /></label>
+          <div class="divider"></div>
+          <h3>الفواتير</h3>
+          <div class="bills" id="bills"></div>
+          <button class="secondary" id="addBill" type="button">+ إضافة فاتورة أخرى</button>
+        </section>
+
+        <section class="card payments-card">
+          <div class="section-heading"><h2>حالة الدفع</h2><span id="paidStatus">0 من 0 دفعوا</span></div>
+          <p class="hint">اكتب الأسماء وعلّم على كل فاتورة تم دفع نصيبها.</p>
+          <div id="residents" class="residents"></div>
+          <div class="actions">
+            <button id="copyMessage" type="button">نسخ رسالة واتساب</button>
+            <button id="resetMonth" class="secondary danger" type="button">بدء شهر جديد</button>
+          </div>
+        </section>
+      </div>
+      <p class="saved-note" id="saveNote">يتم حفظ التغييرات تلقائياً على هذا الجهاز.</p>
+    </main>
+    <template id="billTemplate">
+      <div class="bill-row">
+        <input class="bill-name" aria-label="اسم الفاتورة" placeholder="اسم الفاتورة" />
+        <input class="bill-amount" aria-label="مبلغ الفاتورة" type="number" min="0" placeholder="0" />
+        <button class="icon-button remove-bill" aria-label="حذف الفاتورة" type="button">×</button>
+      </div>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
